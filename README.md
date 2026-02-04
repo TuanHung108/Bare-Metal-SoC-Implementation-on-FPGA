@@ -1,20 +1,22 @@
 # README - Dự Án Thiết Kế Hệ Thống Zynq SoC
+Tài liệu tham khảo: [Hướng dẫn các bài labs](https://xilinx.github.io/xup_embedded_system_design_flow/)
+
 
 ## Tổng Quan
 
-Đây là một dự án  dành cho học tập và thực hành thiết kế hệ thống nhúng trên nền tảng **Xilinx Zynq System-on-Chip (SoC)**. Dự án bao gồm sáu bài thực hành (Lab 1 - Lab 6) được thiết kế để hướng dẫn người dùng qua quá trình phát triển phần cứng và phần mềm từ cơ bản đến nâng cao.
+Đây là một dự án phục vụ cho học tập và thực hành thiết kế hệ thống nhúng trên nền tảng **Xilinx Zynq System-on-Chip (SoC)**. Dự án bao gồm sáu bài thực hành (Lab 1 - Lab 6) được xây dựng nối tiếp nhau để cuối cùng sẽ có một hệ thống SoC Bare-Metal đơn giản.
 
 ## Mục Đích
 
 Mục tiêu chính của dự án là:
-- Cung cấp kỹ năng cần thiết để phát triển hệ thống nhúng phức tạp
+- Cung cấp kỹ năng và kiến thức cần thiết để phát triển hệ thống nhúng phức tạp
 - Giúp người dùng hiểu rõ và sử dụng các công cụ nâng cao trong Vivado và Vitis IDE
 - Hướng dẫn tạo dựng các thành phần nâng cao của hệ thống nhúng
 - Cho phép thiết kế các hệ thống phức tạp trên nền tảng Zynq SoC
 
 ## Cấu Trúc Dự Án
 
-### Các Phòng Thí Nghiệm (Labs)
+### Labs
 
 #### **Lab 1: Khởi Đầu với Zynq**
 - Bài thực hành đầu tiên để làm quen với môi trường Vivado
@@ -22,7 +24,7 @@ Mục tiêu chính của dự án là:
 - Thiết lập nền tảng cơ bản cho hệ thống Zynq
 - **Nội dung chính**: Kiểm tra và cấu hình bộ nhớ, UART giao tiếp cơ bản
 
-#### **Lab 2: Điều Khiển GPIO - Công Tắc và Nút Nhấn**
+#### **Lab 2: Điều Khiển GPIO - Switch và Button**
 - Giới thiệu về việc sử dụng GPIO (General Purpose Input/Output)
 - Học cách đọc dữ liệu từ các công tắc DIP (DIP switches) và nút nhấn (push buttons)
 - Xử lý tín hiệu nhập từ các thiết bị ngoài
@@ -65,15 +67,12 @@ Mục tiêu chính của dự án là:
 - Thư mục chứa mã nguồn và cấu hình của IP custom LED driver
 - Bao gồm repository IP, file cấu hình, và driver support
 
-#### **test/**
-- Các dự án test hoặc prototype để kiểm tra các tính năng
 
-## Công Nghệ & Công Cụ Sử Dụng
+## Công Cụ & Phần Cứng Thực Hiện
 
 - **Xilinx Vivado**: Thiết kế phần cứng, Block Design, synthesis, implementation
 - **Xilinx Vitis IDE**: Phát triển phần mềm nhúng, compile, debug
-- **Zynq-7000 Platform**: Nền tảng phần cứng
-- **Vivado HLS**: Tối ưu hóa phần cứng (nếu được sử dụng)
+- **Zynq-7000 Platform (PYNQ-Z2)**
 
 ## Các Khái Niệm Chính Được Đề Cập
 
@@ -95,39 +94,13 @@ Mỗi lab thường tuân theo quy trình:
    - Cấu hình kết nối
    - Synthesis và Implementation
 
-2. **Phát Triển Phần Mềm** (Vitis):
+2. **Xây Dựng và Phát Triển Phần Mềm** (Vitis):
    - Tạo ứng dụng C/C++
    - Sử dụng Xilinx drivers và libraries
    - Giao tiếp với phần cứng qua memory-mapped I/O
    - Compile và build
 
-3. **Kiểm Thử & Debug**:
-   - Tải bit file lên board
-   - Chạy ứng dụng
+3. **Kiểm Thử & Debug (Vivado & Vitis)**:
+   - Nạp và chạy ứng dụng trực tiếp trên board
    - Kiểm tra kết quả qua UART hoặc GPIO
-
-## Hướng Dẫn Sử Dụng
-
-1. Để bắt đầu, hãy mở Vivado từ thư mục lab tương ứng (ví dụ: `lab1/lab1.xpr`)
-2. Thiết kế phần cứng theo hướng dẫn từng bước
-3. Sau khi hoàn thành phần cứng, mở Vitis IDE để phát triển phần mềm
-4. Trong Vitis, tạo platform application với BSP từ XSA file của Vivado
-5. Viết mã C/C++ để điều khiển phần cứng
-6. Download bitstream lên Zynq board và chạy ứng dụng
-
-## Điều Kiện Tiên Quyết
-
-- Kiến thức cơ bản về thiết kế kỹ thuật số (digital logic)
-- Hiểu biết về lập trình nhúng (C/C++)
-- Làm quen với hệ thống Xilinx Vivado
-- Board Zynq-7000 (ZedBoard hoặc tương đương)
-- Công cụ: Vivado Design Suite, Vitis IDE
-
-## Kết Luận
-
-Dự án này cung cấp một lộ trình học tập toàn diện từ cơ bản đến nâng cao cho việc thiết kế hệ thống nhúng trên Zynq SoC. Bằng cách hoàn thành các bài thực hành, người học sẽ nắm vững các kỹ thuật thiết kế phần cứng-phần mềm hiện đại và có khả năng phát triển các hệ thống nhúng phức tạp.
-
----
-**Nguồn**: Dựa trên hướng dẫn chính thức của Xilinx về thiết kế hệ thống Zynq SoC  
-**Phiên bản**: 1.0  
-**Ngày cập nhật**: 2026
+   - Quan sát Waveform bằng các khối VIO và ILA
