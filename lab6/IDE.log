@@ -1,0 +1,327 @@
+13:24:02 DEBUG : Logs will be stored at '/home/hung/Documents/workingspace/labs/lab6/IDE.log'.
+13:24:04 INFO  : Platform repository initialization has completed.
+13:24:04 INFO  : Launching XSCT server: xsct -n  -interactive /home/hung/Documents/workingspace/labs/lab6/temp_xsdb_launch_script.tcl
+13:24:04 INFO  : Registering command handlers for Vitis TCF services
+13:24:06 INFO  : XSCT server has started successfully.
+13:24:06 INFO  : plnx-install-location is set to ''
+13:24:06 INFO  : Successfully done setting XSCT server connection channel  
+13:24:06 INFO  : Successfully done query RDI_DATADIR 
+13:24:06 INFO  : Successfully done setting workspace for the tool. 
+13:25:05 INFO  : Result from executing command 'getProjects': lab6platform
+13:25:05 INFO  : Result from executing command 'getPlatforms': 
+13:25:05 WARN  : An unexpected exception occurred in the module 'platform project logging'
+13:25:05 INFO  : Platform 'lab6platform' is added to custom repositories.
+13:25:13 INFO  : Platform 'lab6platform' is added to custom repositories.
+13:29:51 INFO  : Result from executing command 'getProjects': lab6platform
+13:29:51 INFO  : Result from executing command 'getPlatforms': lab6platform|/home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/lab6platform.xpfm
+13:29:54 INFO  : Checking for BSP changes to sync application flags for project 'lab6'...
+13:58:33 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+13:58:33 INFO  : Jtag cable 'Xilinx HW-FTDI-TEST FT2232H 1234-tulA' is selected.
+13:58:33 INFO  : 'jtag frequency' command is executed.
+13:58:33 INFO  : Context for 'APU' is selected.
+13:58:33 INFO  : System reset is completed.
+13:58:36 INFO  : 'after 3000' command is executed.
+13:58:36 INFO  : 'targets -set -filter {jtag_cable_name =~ "Xilinx HW-FTDI-TEST FT2232H 1234-tulA" && level==0 && jtag_device_ctx=="jsn-HW-FTDI-TEST FT2232H-1234-tulA-23727093-0"}' command is executed.
+13:58:39 INFO  : Device configured successfully with "/home/hung/Documents/workingspace/labs/lab6/lab6/_ide/bitstream/system_wrapper.bit"
+13:58:39 INFO  : Context for 'APU' is selected.
+13:58:39 INFO  : Hardware design and registers information is loaded from '/home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/hw/system_wrapper.xsa'.
+13:58:39 INFO  : 'configparams force-mem-access 1' command is executed.
+13:58:39 INFO  : Context for 'APU' is selected.
+13:58:39 INFO  : Sourcing of '/home/hung/Documents/workingspace/labs/lab6/lab6/_ide/psinit/ps7_init.tcl' is done.
+13:58:39 INFO  : 'ps7_init' command is executed.
+13:58:39 INFO  : 'ps7_post_config' command is executed.
+13:58:39 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+13:58:39 INFO  : The application '/home/hung/Documents/workingspace/labs/lab6/lab6/Debug/lab6.elf' is downloaded to processor 'ps7_cortexa9_0'.
+13:58:39 INFO  : 'configparams force-mem-access 0' command is executed.
+13:58:39 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Xilinx HW-FTDI-TEST FT2232H 1234-tulA" && level==0 && jtag_device_ctx=="jsn-HW-FTDI-TEST FT2232H-1234-tulA-23727093-0"}
+fpga -file /home/hung/Documents/workingspace/labs/lab6/lab6/_ide/bitstream/system_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/hw/system_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/hung/Documents/workingspace/labs/lab6/lab6/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/hung/Documents/workingspace/labs/lab6/lab6/Debug/lab6.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+13:58:39 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+13:58:39 INFO  : 'con' command is executed.
+13:58:39 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+13:58:39 INFO  : Launch script is exported to file '/home/hung/Documents/workingspace/labs/lab6/lab6_system/_ide/scripts/debugger_lab6-default.tcl'
+13:59:16 INFO  : Disconnected from the channel tcfchan#2.
+13:59:17 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+13:59:17 INFO  : Jtag cable 'Xilinx HW-FTDI-TEST FT2232H 1234-tulA' is selected.
+13:59:17 INFO  : 'jtag frequency' command is executed.
+13:59:17 INFO  : 'set bp_59_17_0 [bpadd -target-id all -ct-input {0} -ct-output {24 25 26 27} -skip-on-step 0]' command is executed.
+13:59:17 INFO  : 'set bp_59_17_1 [bpadd -target-id all -ct-input {24 25 26 27} -ct-output {0}]' command is executed.
+13:59:19 INFO  : Context for 'APU' is selected.
+13:59:20 INFO  : System reset is completed.
+13:59:23 INFO  : 'after 3000' command is executed.
+13:59:23 INFO  : 'targets -set -filter {jtag_cable_name =~ "Xilinx HW-FTDI-TEST FT2232H 1234-tulA" && level==0 && jtag_device_ctx=="jsn-HW-FTDI-TEST FT2232H-1234-tulA-23727093-0"}' command is executed.
+13:59:25 INFO  : Device configured successfully with "/home/hung/Documents/workingspace/labs/lab6/lab6/_ide/bitstream/system_wrapper.bit"
+13:59:25 INFO  : Context for 'APU' is selected.
+13:59:25 INFO  : Hardware design and registers information is loaded from '/home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/hw/system_wrapper.xsa'.
+13:59:25 INFO  : 'configparams force-mem-access 1' command is executed.
+13:59:25 INFO  : Context for 'APU' is selected.
+13:59:25 INFO  : Sourcing of '/home/hung/Documents/workingspace/labs/lab6/lab6/_ide/psinit/ps7_init.tcl' is done.
+13:59:25 INFO  : 'ps7_init' command is executed.
+13:59:25 INFO  : 'ps7_post_config' command is executed.
+13:59:25 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+13:59:25 INFO  : The application '/home/hung/Documents/workingspace/labs/lab6/lab6/Debug/lab6.elf' is downloaded to processor 'ps7_cortexa9_0'.
+13:59:25 INFO  : 'configparams force-mem-access 0' command is executed.
+13:59:25 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+set bp_59_17_0 [bpadd -target-id all -ct-input {0} -ct-output {24 25 26 27} -skip-on-step 0]
+set bp_59_17_1 [bpadd -target-id all -ct-input {24 25 26 27} -ct-output {0}]
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Xilinx HW-FTDI-TEST FT2232H 1234-tulA" && level==0 && jtag_device_ctx=="jsn-HW-FTDI-TEST FT2232H-1234-tulA-23727093-0"}
+fpga -file /home/hung/Documents/workingspace/labs/lab6/lab6/_ide/bitstream/system_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/hw/system_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/hung/Documents/workingspace/labs/lab6/lab6/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/hung/Documents/workingspace/labs/lab6/lab6/Debug/lab6.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+13:59:25 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+13:59:25 INFO  : 'con' command is executed.
+13:59:25 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+13:59:25 INFO  : Launch script is exported to file '/home/hung/Documents/workingspace/labs/lab6/lab6_system/_ide/scripts/debugger_lab6-default.tcl'
+14:32:06 INFO  : Disconnected from the channel tcfchan#3.
+14:32:06 INFO  : 'bpremove $bp_59_17_0' command is executed.
+14:32:06 INFO  : 'bpremove $bp_59_17_1' command is executed.
+14:32:07 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:32:08 INFO  : Jtag cable 'Xilinx HW-FTDI-TEST FT2232H 1234-tulA' is selected.
+14:32:08 INFO  : 'jtag frequency' command is executed.
+14:32:08 INFO  : 'set bp_32_7_0 [bpadd -target-id all -ct-input {0} -ct-output {24 25 26 27} -skip-on-step 0]' command is executed.
+14:32:08 INFO  : 'set bp_32_7_1 [bpadd -target-id all -ct-input {24 25 26 27} -ct-output {0}]' command is executed.
+14:32:08 INFO  : Context for 'APU' is selected.
+14:32:08 INFO  : System reset is completed.
+14:32:11 INFO  : 'after 3000' command is executed.
+14:32:11 INFO  : 'targets -set -filter {jtag_cable_name =~ "Xilinx HW-FTDI-TEST FT2232H 1234-tulA" && level==0 && jtag_device_ctx=="jsn-HW-FTDI-TEST FT2232H-1234-tulA-23727093-0"}' command is executed.
+14:32:13 INFO  : Device configured successfully with "/home/hung/Documents/workingspace/labs/lab6/lab6/_ide/bitstream/system_wrapper.bit"
+14:32:13 INFO  : Context for 'APU' is selected.
+14:32:13 INFO  : Hardware design and registers information is loaded from '/home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/hw/system_wrapper.xsa'.
+14:32:13 INFO  : 'configparams force-mem-access 1' command is executed.
+14:32:13 INFO  : Context for 'APU' is selected.
+14:32:13 INFO  : Sourcing of '/home/hung/Documents/workingspace/labs/lab6/lab6/_ide/psinit/ps7_init.tcl' is done.
+14:32:13 INFO  : 'ps7_init' command is executed.
+14:32:13 INFO  : 'ps7_post_config' command is executed.
+14:32:13 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:32:13 INFO  : The application '/home/hung/Documents/workingspace/labs/lab6/lab6/Debug/lab6.elf' is downloaded to processor 'ps7_cortexa9_0'.
+14:32:13 INFO  : 'configparams force-mem-access 0' command is executed.
+14:32:13 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+set bp_32_7_0 [bpadd -target-id all -ct-input {0} -ct-output {24 25 26 27} -skip-on-step 0]
+set bp_32_7_1 [bpadd -target-id all -ct-input {24 25 26 27} -ct-output {0}]
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Xilinx HW-FTDI-TEST FT2232H 1234-tulA" && level==0 && jtag_device_ctx=="jsn-HW-FTDI-TEST FT2232H-1234-tulA-23727093-0"}
+fpga -file /home/hung/Documents/workingspace/labs/lab6/lab6/_ide/bitstream/system_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/hw/system_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/hung/Documents/workingspace/labs/lab6/lab6/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/hung/Documents/workingspace/labs/lab6/lab6/Debug/lab6.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+14:32:13 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:32:13 INFO  : 'con' command is executed.
+14:32:13 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+14:32:13 INFO  : Launch script is exported to file '/home/hung/Documents/workingspace/labs/lab6/lab6_system/_ide/scripts/debugger_lab6-default.tcl'
+14:32:34 INFO  : Disconnected from the channel tcfchan#4.
+14:32:34 INFO  : 'bpremove $bp_32_7_0' command is executed.
+14:32:34 INFO  : 'bpremove $bp_32_7_1' command is executed.
+14:32:35 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:32:36 INFO  : Jtag cable 'Xilinx HW-FTDI-TEST FT2232H 1234-tulA' is selected.
+14:32:36 INFO  : 'jtag frequency' command is executed.
+14:32:36 INFO  : 'set bp_32_35_0 [bpadd -target-id all -ct-input {0} -ct-output {24 25 26 27} -skip-on-step 0]' command is executed.
+14:32:36 INFO  : 'set bp_32_35_1 [bpadd -target-id all -ct-input {24 25 26 27} -ct-output {0}]' command is executed.
+14:32:36 INFO  : Context for 'APU' is selected.
+14:32:36 INFO  : System reset is completed.
+14:32:39 INFO  : 'after 3000' command is executed.
+14:32:39 INFO  : 'targets -set -filter {jtag_cable_name =~ "Xilinx HW-FTDI-TEST FT2232H 1234-tulA" && level==0 && jtag_device_ctx=="jsn-HW-FTDI-TEST FT2232H-1234-tulA-23727093-0"}' command is executed.
+14:32:41 INFO  : Device configured successfully with "/home/hung/Documents/workingspace/labs/lab6/lab6/_ide/bitstream/system_wrapper.bit"
+14:32:41 INFO  : Context for 'APU' is selected.
+14:32:41 INFO  : Hardware design and registers information is loaded from '/home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/hw/system_wrapper.xsa'.
+14:32:41 INFO  : 'configparams force-mem-access 1' command is executed.
+14:32:41 INFO  : Context for 'APU' is selected.
+14:32:41 INFO  : Sourcing of '/home/hung/Documents/workingspace/labs/lab6/lab6/_ide/psinit/ps7_init.tcl' is done.
+14:32:41 INFO  : 'ps7_init' command is executed.
+14:32:41 INFO  : 'ps7_post_config' command is executed.
+14:32:41 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:32:41 INFO  : The application '/home/hung/Documents/workingspace/labs/lab6/lab6/Debug/lab6.elf' is downloaded to processor 'ps7_cortexa9_0'.
+14:32:41 INFO  : 'configparams force-mem-access 0' command is executed.
+14:32:41 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+set bp_32_35_0 [bpadd -target-id all -ct-input {0} -ct-output {24 25 26 27} -skip-on-step 0]
+set bp_32_35_1 [bpadd -target-id all -ct-input {24 25 26 27} -ct-output {0}]
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Xilinx HW-FTDI-TEST FT2232H 1234-tulA" && level==0 && jtag_device_ctx=="jsn-HW-FTDI-TEST FT2232H-1234-tulA-23727093-0"}
+fpga -file /home/hung/Documents/workingspace/labs/lab6/lab6/_ide/bitstream/system_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/hw/system_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/hung/Documents/workingspace/labs/lab6/lab6/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/hung/Documents/workingspace/labs/lab6/lab6/Debug/lab6.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+14:32:41 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:32:41 INFO  : 'con' command is executed.
+14:32:41 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+14:32:41 INFO  : Launch script is exported to file '/home/hung/Documents/workingspace/labs/lab6/lab6_system/_ide/scripts/debugger_lab6-default.tcl'
+14:38:32 INFO  : Disconnected from the channel tcfchan#5.
+14:38:32 INFO  : 'bpremove $bp_32_35_0' command is executed.
+14:38:32 INFO  : 'bpremove $bp_32_35_1' command is executed.
+14:38:33 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:38:34 INFO  : Jtag cable 'Xilinx HW-FTDI-TEST FT2232H 1234-tulA' is selected.
+14:38:34 INFO  : 'jtag frequency' command is executed.
+14:38:34 INFO  : 'set bp_38_33_0 [bpadd -target-id all -ct-input {0} -ct-output {24 25 26 27} -skip-on-step 0]' command is executed.
+14:38:34 INFO  : 'set bp_38_33_1 [bpadd -target-id all -ct-input {24 25 26 27} -ct-output {0}]' command is executed.
+14:38:34 INFO  : Context for 'APU' is selected.
+14:38:34 INFO  : System reset is completed.
+14:38:37 INFO  : 'after 3000' command is executed.
+14:38:37 INFO  : 'targets -set -filter {jtag_cable_name =~ "Xilinx HW-FTDI-TEST FT2232H 1234-tulA" && level==0 && jtag_device_ctx=="jsn-HW-FTDI-TEST FT2232H-1234-tulA-23727093-0"}' command is executed.
+14:38:39 INFO  : Device configured successfully with "/home/hung/Documents/workingspace/labs/lab6/lab6/_ide/bitstream/system_wrapper.bit"
+14:38:39 INFO  : Context for 'APU' is selected.
+14:38:39 INFO  : Hardware design and registers information is loaded from '/home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/hw/system_wrapper.xsa'.
+14:38:39 INFO  : 'configparams force-mem-access 1' command is executed.
+14:38:39 INFO  : Context for 'APU' is selected.
+14:38:39 INFO  : Sourcing of '/home/hung/Documents/workingspace/labs/lab6/lab6/_ide/psinit/ps7_init.tcl' is done.
+14:38:39 INFO  : 'ps7_init' command is executed.
+14:38:39 INFO  : 'ps7_post_config' command is executed.
+14:38:39 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:38:39 INFO  : The application '/home/hung/Documents/workingspace/labs/lab6/lab6/Debug/lab6.elf' is downloaded to processor 'ps7_cortexa9_0'.
+14:38:39 INFO  : 'configparams force-mem-access 0' command is executed.
+14:38:39 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+set bp_38_33_0 [bpadd -target-id all -ct-input {0} -ct-output {24 25 26 27} -skip-on-step 0]
+set bp_38_33_1 [bpadd -target-id all -ct-input {24 25 26 27} -ct-output {0}]
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Xilinx HW-FTDI-TEST FT2232H 1234-tulA" && level==0 && jtag_device_ctx=="jsn-HW-FTDI-TEST FT2232H-1234-tulA-23727093-0"}
+fpga -file /home/hung/Documents/workingspace/labs/lab6/lab6/_ide/bitstream/system_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/hw/system_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/hung/Documents/workingspace/labs/lab6/lab6/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/hung/Documents/workingspace/labs/lab6/lab6/Debug/lab6.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+14:38:40 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:38:40 INFO  : 'con' command is executed.
+14:38:40 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+14:38:40 INFO  : Launch script is exported to file '/home/hung/Documents/workingspace/labs/lab6/lab6_system/_ide/scripts/debugger_lab6-default.tcl'
+14:42:28 INFO  : Disconnected from the channel tcfchan#6.
+14:42:28 INFO  : 'bpremove $bp_38_33_0' command is executed.
+14:42:28 INFO  : 'bpremove $bp_38_33_1' command is executed.
+16:56:14 DEBUG : Logs will be stored at '/home/hung/Documents/workingspace/labs/lab6/IDE.log'.
+16:56:14 INFO  : Launching XSCT server: xsct -n  -interactive /home/hung/Documents/workingspace/labs/lab6/temp_xsdb_launch_script.tcl
+16:56:15 INFO  : Platform repository initialization has completed.
+16:56:15 INFO  : Registering command handlers for Vitis TCF services
+16:56:16 INFO  : XSCT server has started successfully.
+16:56:16 INFO  : Successfully done setting XSCT server connection channel  
+16:56:16 INFO  : plnx-install-location is set to ''
+16:56:16 INFO  : Successfully done setting workspace for the tool. 
+16:56:16 INFO  : Successfully done query RDI_DATADIR 
+16:57:16 INFO  : XRT server has started successfully on port '4353'
+16:57:16 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+16:57:16 INFO  : Jtag cable 'Xilinx HW-FTDI-TEST FT2232H 1234-tulA' is selected.
+16:57:16 INFO  : 'jtag frequency' command is executed.
+16:57:16 INFO  : Context for 'APU' is selected.
+16:57:16 INFO  : System reset is completed.
+16:57:19 INFO  : 'after 3000' command is executed.
+16:57:19 INFO  : 'targets -set -filter {jtag_cable_name =~ "Xilinx HW-FTDI-TEST FT2232H 1234-tulA" && level==0 && jtag_device_ctx=="jsn-HW-FTDI-TEST FT2232H-1234-tulA-23727093-0"}' command is executed.
+16:57:22 INFO  : Device configured successfully with "/home/hung/Documents/workingspace/labs/lab6/lab6/_ide/bitstream/system_wrapper.bit"
+16:57:22 INFO  : Context for 'APU' is selected.
+16:57:22 INFO  : Hardware design and registers information is loaded from '/home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/hw/system_wrapper.xsa'.
+16:57:22 INFO  : 'configparams force-mem-access 1' command is executed.
+16:57:22 INFO  : Context for 'APU' is selected.
+16:57:22 INFO  : Sourcing of '/home/hung/Documents/workingspace/labs/lab6/lab6/_ide/psinit/ps7_init.tcl' is done.
+16:57:22 INFO  : 'ps7_init' command is executed.
+16:57:22 INFO  : 'ps7_post_config' command is executed.
+16:57:22 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+16:57:22 INFO  : The application '/home/hung/Documents/workingspace/labs/lab6/lab6/Debug/lab6.elf' is downloaded to processor 'ps7_cortexa9_0'.
+16:57:22 INFO  : 'configparams force-mem-access 0' command is executed.
+16:57:22 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Xilinx HW-FTDI-TEST FT2232H 1234-tulA" && level==0 && jtag_device_ctx=="jsn-HW-FTDI-TEST FT2232H-1234-tulA-23727093-0"}
+fpga -file /home/hung/Documents/workingspace/labs/lab6/lab6/_ide/bitstream/system_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/hw/system_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/hung/Documents/workingspace/labs/lab6/lab6/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/hung/Documents/workingspace/labs/lab6/lab6/Debug/lab6.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+16:57:22 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+16:57:22 INFO  : 'con' command is executed.
+16:57:22 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+16:57:22 INFO  : Launch script is exported to file '/home/hung/Documents/workingspace/labs/lab6/lab6_system/_ide/scripts/systemdebugger_lab6_system_standalone.tcl'
+18:43:35 INFO  : Disconnected from the channel tcfchan#1.

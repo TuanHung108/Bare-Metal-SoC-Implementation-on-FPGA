@@ -1,0 +1,25 @@
+13:29:59 **** Build of configuration Debug for project lab6 ****
+make all 
+make --no-print-directory pre-build
+a9-linaro-pre-build-step
+ 
+make --no-print-directory main-build
+Building file: ../src/lab6.c
+Invoking: ARM v7 gcc compiler
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/lab6.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -I/home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/sw/lab6platform/standalone_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/lab6.d" -MT"src/lab6.o" -o "src/lab6.o" "../src/lab6.c"
+Finished building: ../src/lab6.c
+ 
+Building target: lab6.elf
+Invoking: ARM v7 gcc linker
+arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -L/home/hung/Documents/workingspace/labs/lab6/lab6platform/export/lab6platform/sw/lab6platform/standalone_ps7_cortexa9_0/bsplib/lib -o "lab6.elf" ./src/lab6.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+Finished building target: lab6.elf
+ 
+Invoking: ARM v7 Print Size
+arm-none-eabi-size lab6.elf  |tee "lab6.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+  24477	    116	  22896	  47489	   b981	lab6.elf
+Finished building: lab6.elf.size
+ 
+
+13:29:59 Build Finished (took 267ms)
+

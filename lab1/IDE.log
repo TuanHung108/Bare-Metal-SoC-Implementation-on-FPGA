@@ -1,0 +1,68 @@
+13:18:03 DEBUG : Logs will be stored at '/home/hung/Documents/workingspace/labs/lab1/IDE.log'.
+13:18:07 INFO  : Platform repository initialization has completed.
+13:18:07 INFO  : Launching XSCT server: xsct -n  -interactive /home/hung/Documents/workingspace/labs/lab1/temp_xsdb_launch_script.tcl
+13:18:07 INFO  : Registering command handlers for Vitis TCF services
+13:18:09 INFO  : XSCT server has started successfully.
+13:18:09 INFO  : plnx-install-location is set to ''
+13:18:09 INFO  : Successfully done setting XSCT server connection channel  
+13:18:09 INFO  : Successfully done query RDI_DATADIR 
+13:18:09 INFO  : Successfully done setting workspace for the tool. 
+13:20:42 INFO  : Result from executing command 'getProjects': lab1platform
+13:20:42 INFO  : Result from executing command 'getPlatforms': 
+13:20:42 WARN  : An unexpected exception occurred in the module 'platform project logging'
+13:20:42 INFO  : Platform 'lab1platform' is added to custom repositories.
+13:20:47 INFO  : Platform 'lab1platform' is added to custom repositories.
+13:22:26 INFO  : Result from executing command 'getProjects': lab1platform
+13:22:26 INFO  : Result from executing command 'getPlatforms': lab1platform|/home/hung/Documents/workingspace/labs/lab1/lab1platform/export/lab1platform/lab1platform.xpfm
+13:22:29 INFO  : Checking for BSP changes to sync application flags for project 'lab1'...
+13:40:49 DEBUG : Logs will be stored at '/home/hung/Documents/workingspace/labs/lab1/IDE.log'.
+13:40:50 INFO  : Launching XSCT server: xsct -n  -interactive /home/hung/Documents/workingspace/labs/lab1/temp_xsdb_launch_script.tcl
+13:40:51 INFO  : Platform repository initialization has completed.
+13:40:52 INFO  : XSCT server has started successfully.
+13:40:52 INFO  : Successfully done setting XSCT server connection channel  
+13:40:52 INFO  : plnx-install-location is set to ''
+13:40:52 INFO  : Successfully done setting workspace for the tool. 
+13:40:58 INFO  : Registering command handlers for Vitis TCF services
+13:40:58 INFO  : Successfully done query RDI_DATADIR 
+13:42:07 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+13:42:07 INFO  : Jtag cable 'Xilinx HW-FTDI-TEST FT2232H 1234-tulA' is selected.
+13:42:07 INFO  : 'jtag frequency' command is executed.
+13:42:07 INFO  : Context for 'APU' is selected.
+13:42:07 INFO  : System reset is completed.
+13:42:10 INFO  : 'after 3000' command is executed.
+13:42:10 INFO  : Context for 'APU' is selected.
+13:42:10 INFO  : Hardware design and registers information is loaded from '/home/hung/Documents/workingspace/labs/lab1/lab1platform/export/lab1platform/hw/system_wrapper.xsa'.
+13:42:10 INFO  : 'configparams force-mem-access 1' command is executed.
+13:42:10 INFO  : Context for 'APU' is selected.
+13:42:10 INFO  : Sourcing of '/home/hung/Documents/workingspace/labs/lab1/lab1/_ide/psinit/ps7_init.tcl' is done.
+13:42:11 INFO  : 'ps7_init' command is executed.
+13:42:11 INFO  : 'ps7_post_config' command is executed.
+13:42:11 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+13:42:11 INFO  : The application '/home/hung/Documents/workingspace/labs/lab1/lab1/Debug/lab1.elf' is downloaded to processor 'ps7_cortexa9_0'.
+13:42:11 INFO  : 'configparams force-mem-access 0' command is executed.
+13:42:11 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw /home/hung/Documents/workingspace/labs/lab1/lab1platform/export/lab1platform/hw/system_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source /home/hung/Documents/workingspace/labs/lab1/lab1/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow /home/hung/Documents/workingspace/labs/lab1/lab1/Debug/lab1.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+13:42:11 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+13:42:11 INFO  : 'con' command is executed.
+13:42:11 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+13:42:11 INFO  : Launch script is exported to file '/home/hung/Documents/workingspace/labs/lab1/lab1_system/_ide/scripts/debugger_lab1-default.tcl'
+15:12:15 INFO  : Disconnected from the channel tcfchan#1.

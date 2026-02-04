@@ -1,0 +1,18 @@
+verilog xil_defaultlib --include "/home/hung/Tools/Xilinx/Vivado/2024.2/data/xilinx_vip/include" --include "../../../../lab3.gen/sources_1/bd/system/ipshared/ec67/hdl" --include "../../../../lab3.gen/sources_1/bd/system/ipshared/86fe/hdl" \
+"../../../bd/system/ip/system_processing_system7_0_0/sim/system_processing_system7_0_0.v" \
+"../../../bd/system/ip/system_axi_interconnect_0_imp_xbar_0/sim/system_axi_interconnect_0_imp_xbar_0.v" \
+"../../../bd/system/ipshared/85f9/hdl/led_ip_slave_lite_v1_0_S_AXI.v" \
+"../../../bd/system/ipshared/85f9/src/lab3_user_logic.v" \
+"../../../bd/system/ipshared/85f9/hdl/led_ip.v" \
+"../../../bd/system/ip/system_led_ip_0_0/sim/system_led_ip_0_0.v" \
+"../../../bd/system/ip/system_axi_bram_ctrl_0_bram_0/sim/system_axi_bram_ctrl_0_bram_0.v" \
+"../../../bd/system/ip/system_axi_interconnect_0_imp_auto_pc_3/sim/system_axi_interconnect_0_imp_auto_pc_3.v" \
+"../../../bd/system/ip/system_axi_interconnect_0_imp_auto_pc_0/sim/system_axi_interconnect_0_imp_auto_pc_0.v" \
+"../../../bd/system/ip/system_axi_interconnect_0_imp_auto_pc_1/sim/system_axi_interconnect_0_imp_auto_pc_1.v" \
+"../../../bd/system/ip/system_axi_interconnect_0_imp_auto_pc_2/sim/system_axi_interconnect_0_imp_auto_pc_2.v" \
+"../../../bd/system/sim/system.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort
